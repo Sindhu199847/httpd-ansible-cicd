@@ -1,0 +1,43 @@
+---
+- name: Install and configure Nginx web server
+  hosts: yogesh
+  become: true
+  gather_facts: true
+
+  tasks:
+
+    - name: Check operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family == "RedHat"
+        fail_msg: "Only RedHat-based systems are supported."
+
+    - name: Install Nginx package
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Deploy custom web page
+      ansible.builtin.copy:
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Nginx CI/CD Demo</title>
+          </head>
+          <body>
+              <h1>Welcome to Nginx CI/CD World!</h1>
+              <h2>Hello Yogesh!</h2>
+              <p>Nginx deployment managed by Ansible, GitHub Actions and AWX.</p>
+          </body>
+          </html>
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Enable and start Nginx service
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
