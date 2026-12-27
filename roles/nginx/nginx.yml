@@ -1,0 +1,21 @@
+---
+- name: Install Nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Copy index page
+  ansible.builtin.copy:
+    content: |
+      <html>
+      <body>
+      <h1>Welcome to Nginx CI/CD World</h1>
+      </body>
+      </html>
+    dest: /usr/share/nginx/html/index.html
+
+- name: Start Nginx service
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true---
