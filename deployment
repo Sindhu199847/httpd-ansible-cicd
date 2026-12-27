@@ -1,0 +1,31 @@
+name: HTTPD CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  httpd-deployment:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Ansible
+        run: pip install ansible
+
+      - name: Check Ansible Version
+        run: ansible --version
+
+      - name: Validate HTTPD Playbook
+        run: ansible-playbook tasks/httpd.yml --syntax-check
+
+      - name: Display Success Message
+        run: echo "HTTPD Playbook Validation Successful"
