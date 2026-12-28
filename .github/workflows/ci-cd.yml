@@ -37,12 +37,6 @@ jobs:
       - name: Ansible Lint
         run: ansible-lint playbooks/install_httpd.yml
 
-      - name: Nginx Development
-        run: ansible-playbook playbooks/nginx.yml
-
-      - name: User Management
-        run: ansible-playbook playbooks/user.yml
-
   deploy:
     name: Trigger AWX Deployment
     runs-on: ubuntu-latest
