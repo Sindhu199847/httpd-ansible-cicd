@@ -1,0 +1,49 @@
+---
+- name: Create and manage Linux users
+  hosts: yogesh
+  become: true
+  gather_facts: true
+
+  tasks:
+
+    - name: Check operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family == "RedHat"
+        fail_msg: "Only RedHat-based systems are supported."
+
+    - name: Create user groups
+      ansible.builtin.group:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - developers
+        - devops
+        - testers
+
+    - name: Create Linux users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: "{{ item.group }}"
+        append: true
+        shell: /bin/bash
+        create_home: true
+        state: present
+      loop:
+        - name: developer
+          group: developers
+
+        - name: admin
+          group: devops
+
+        - name: tester
+          group: testers
+
+    - name: Verify user creation
+      ansible.builtin.command:
+        cmd: "id {{ item }}"
+      loop:
+        - developer
+        - admin
+        - tester
+      changed_when: false
