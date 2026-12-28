@@ -21,7 +21,7 @@
         - devops
         - testers
 
-    - name: Create Linux users
+    - name: Create the Linux users
       ansible.builtin.user:
         name: "{{ item.name }}"
         groups: "{{ item.group }}"
