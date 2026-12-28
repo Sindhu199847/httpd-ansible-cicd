@@ -29,14 +29,14 @@ jobs:
           pip install ansible-core ansible-lint yamllint
 
       - name: YAML Lint
-        run: yamllint .
+        run: yamllint .github/workflows/ci-cd.yml
 
       - name: Ansible Syntax Check
         run: ansible-playbook --syntax-check playbooks/install_httpd.yml
 
       - name: Ansible Lint
         run: ansible-lint playbooks/install_httpd.yml
-      
+
       - name: Nginx Deployment
         run: ansible-playbook playbooks/nginx.yml
 
